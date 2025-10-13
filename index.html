@@ -1,136 +1,335 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Resume of Maryam Khalid - Senior SQA Engineer">
-  <link rel="stylesheet" href="style.css">
-  <title>Maryam Khalid - Senior SQA Engineer</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Maryam Khalid — Senior SQA Engineer | Scrum Master | Quality Assurance Specialist" />
+  <title>Maryam Khalid — Senior SQA Engineer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #fbfcfd;
+      --muted:#6b7280;
+      --accent:#0f172a; /* deep navy */
+      --accent-2:#2563eb; /* blue */
+      --glass: rgba(15,23,42,0.04);
+      --radius: 14px;
+      --container: 1100px;
+      color-scheme: light;
+      color:var(--accent);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#f7f9fc 0%, #ffffff 60%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--container);
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+      padding:28px;
+      display:flex;
+      gap:28px;
+      align-items:flex-start;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      width:320px;
+      min-width:260px;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.06), rgba(15,23,42,0.02));
+      border-radius:12px;
+    }
+
+    .avatar{
+      width:110px;height:110px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent-2),#7c3aed);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:36px;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+      margin-bottom:18px;
+    }
+
+    h1{font-size:22px;margin:0 0 6px 0}
+    .role{margin:0;font-weight:600;color:var(--muted);font-size:13px}
+
+    .contact{margin-top:16px;font-size:14px;color:var(--muted)}
+    .contact a{color:var(--accent-2);text-decoration:none}
+
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-size:12px;margin:6px 6px 0 0}
+
+    /* Main content */
+    .main{
+      flex:1;
+    }
+
+    .hero{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;
+    }
+
+    .summary{
+      background:transparent;padding:6px 0;
+    }
+
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{
+      background:var(--accent-2);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(37,99,235,0.12)
+    }
+    .btn.secondary{background:transparent;color:var(--accent-2);border:1px solid rgba(37,99,235,0.12)}
+
+    section{margin-bottom:18px}
+    h2{font-size:16px;margin:0 0 12px 0}
+
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+    .skills-list li{background:rgba(15,23,42,0.04);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--accent)}
+
+    .job{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(13,19,40,0.03);margin-bottom:10px}
+    .job h3{margin:0;font-size:14px}
+    .job p{margin:6px 0 8px;color:var(--muted);font-size:13px}
+    .job ul{margin:0;padding-left:18px}
+    .job li{margin-bottom:6px;font-size:14px}
+
+    /* Timeline small */
+    .timeline{display:grid;gap:8px}
+
+    .two-col{display:grid;grid-template-columns:1fr 320px;gap:20px}
+
+    .meta{font-size:13px;color:var(--muted)}
+
+    footer{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Contact card */
+    .contact-card{padding:14px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfcff);box-shadow:0 6px 18px rgba(15,23,42,0.03)}
+    .contact-card a{display:inline-block;margin-top:8px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .card{flex-direction:column}
+      .two-col{grid-template-columns:1fr}
+      .sidebar{width:100%}
+    }
+
+    /* Print optimizations */
+    @media print{body{padding:0} .card{box-shadow:none} .btn{display:none}}
+
+    /* subtle entrance */
+    .card{transform:translateY(6px);opacity:0;animation:reveal .45s ease forwards}
+    @keyframes reveal{to{transform:none;opacity:1}}
+  </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <h1>Maryam Khalid</h1>
-      <p class="subtitle">Senior SQA Engineer | Quality Assurance Specialist | Scrum Master</p>
-      <div class="contact">
-        <p><strong>Location:</strong> Lahore, Punjab, Pakistan</p>
-        <p><strong>Email:</strong> <a href="mailto:maryamkhalid1717@gmail.com">maryamkhalid1717@gmail.com</a></p>
-        <p><strong>Phone:</strong> <a href="tel:+923348032478">+92 334 8032478</a></p>
-        <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/maryam-khalid-sqa" target="_blank">linkedin.com/in/maryam-khalid-sqa</a></p>
-      </div>
-    </header>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Maryam Khalid resume card">
 
-    <!-- Professional Summary -->
-    <section class="about">
-      <h2>Professional Summary</h2>
-      <p>
-        Results-oriented Senior SQA Engineer with over 6 years of expertise in Software Quality Assurance (SQA), Scrum Mastery, and Project Management. Proven ability to lead cross-functional teams, implement innovative test automation solutions, and improve software quality across industries, including automotive, e-commerce, finance, healthcare, and social media platforms. Recognized for delivering high-quality products on time, driving process improvements, and fostering team collaboration.
-      </p>
-    </section>
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="contact and profile">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="avatar" aria-hidden="true">MK</div>
+          <div>
+            <h1>Maryam Khalid</h1>
+            <div class="role">Senior SQA Engineer • Scrum Master</div>
+          </div>
+        </div>
 
-    <!-- Key Skills -->
-    <section class="skills">
-      <h2>Key Skills</h2>
-      <ul class="skills-list">
-        <li>Test Automation Tools: Selenium with Python</li>
-        <li>Testing Expertise: Regression, Functional, Load, API, UI, and Database Testing</li>
-        <li>Project Management Tools: JIRA, Azure DevOps, Trello</li>
-        <li>Database Testing: SQL Server</li>
-        <li>Cross-Browser Testing: BrowserStack</li>
-        <li>Web & Mobile Testing: Android, iOS, Web, Desktop</li>
-        <li>Methodologies: Agile (Scrum, Kanban), Test Planning</li>
-        <li>Soft Skills: Leadership, Client Communication</li>
-      </ul>
-    </section>
+        <div class="contact" style="margin-top:18px">
+          <div class="meta"><strong>Location</strong></div>
+          <div>Lahore, Punjab, Pakistan</div>
 
-    <!-- Professional Experience -->
-    <section class="experience">
-      <h2>Professional Experience</h2>
+          <div style="margin-top:12px" class="meta"><strong>Contact</strong></div>
+          <div><a href="mailto:maryamkhalid1717@gmail.com">maryamkhalid1717@gmail.com</a></div>
+          <div><a href="tel:+923348032478">+92 334 8032478</a></div>
+          <div style="margin-top:10px"><a href="https://linkedin.com/in/maryam-khalid-sqa" target="_blank" rel="noopener">linkedin.com/in/maryam-khalid-sqa</a></div>
+        </div>
 
-      <div class="job">
-        <h3>Quality Assurance Team Lead</h3>
-        <p><strong>Axelliant</strong> | Jul 2024 – Present</p>
-        <ul>
-          <li>Spearheaded QA operations for web and desktop applications, ensuring 100% defect-free product deliveries.</li>
-          <li>Introduced automated regression suites, reducing manual testing efforts by 40%.</li>
-          <li>Led a team of 5 QA engineers, achieving a 30% improvement in bug detection rates through enhanced testing methodologies.</li>
-          <li>Streamlined QA processes, increasing overall testing efficiency and improving client satisfaction.</li>
-        </ul>
-      </div>
+        <div style="margin-top:16px">
+          <div class="meta"><strong>Core</strong></div>
+          <div style="margin-top:8px">
+            <span class="tag">Automation (Selenium/Python)</span>
+            <span class="tag">API & DB Testing</span>
+            <span class="tag">Agile & Scrum</span>
+          </div>
+        </div>
 
-      <div class="job">
-        <h3>Project Manager & Scrum Master</h3>
-        <p><strong>Following – Influencers Platform</strong> | Oct 2023 – Oct 2024</p>
-        <ul>
-          <li>Managed a social media influencer integration platform, delivering on time and aligning with client expectations.</li>
-          <li>Facilitated Agile ceremonies (sprint planning, reviews, and retrospectives), driving 15% improvements in team productivity.</li>
-          <li>Designed project roadmaps and milestones to ensure seamless delivery for cross-functional teams.</li>
-          <li>Enhanced team collaboration and communication, resulting in reduced project bottlenecks.</li>
-        </ul>
-      </div>
+        <div style="margin-top:18px">
+          <div class="meta"><strong>Download</strong></div>
+          <div style="margin-top:8px">
+            <a class="btn" href="#" onclick="alert('Replace this link with your resume URL');return false">Download Resume</a>
+            <a class="btn secondary" href="#contact" style="margin-left:6px">Contact</a>
+          </div>
+        </div>
 
-      <div class="job">
-        <h3>Senior Software Quality Assurance Engineer</h3>
-        <p><strong>10Pearls</strong> | Aug 2021 – Oct 2023</p>
-        <ul>
-          <li>Led QA for 15+ projects across domains including e-commerce, healthcare, and mobile apps.</li>
-          <li>Implemented automated testing frameworks, reducing production bugs by 20% and enhancing efficiency.</li>
-          <li>Delivered robust cross-platform solutions for enterprise communication apps (BoardRoomOne).</li>
-          <li>Collaborated closely with development teams to ensure seamless testing integration.</li>
-        </ul>
-      </div>
+        <div style="margin-top:18px" class="contact-card">
+          <div class="meta"><strong>Availability</strong></div>
+          <div style="margin-top:6px">Open to remote & hybrid roles • Part-time consulting</div>
+        </div>
+      </aside>
 
-      <div class="job">
-        <h3>Senior Software Quality Assurance Engineer</h3>
-        <p><strong>NETSOL Technologies Inc.</strong> | Sep 2020 – Aug 2021</p>
-        <ul>
-          <li>Delivered 100% defect-free software by leading sanity, smoke, and regression testing for high-stakes projects.</li>
-          <li>Optimized the financial modules of a leasing software for Mercedes-Benz, India, increasing system performance by 30%.</li>
-        </ul>
-      </div>
+      <!-- Main content -->
+      <main class="main">
+        <div class="hero">
+          <div style="flex:1">
+            <div class="summary">
+              <p style="margin:0;font-size:15px;color:var(--muted)">Results-driven Senior SQA Engineer with 6+ years of professional experience delivering high-quality web, mobile, and desktop applications. Expert in designing automation frameworks, executing complex API & performance tests, and leading cross-functional teams with Agile best practices. Proven track record with clients in automotive, e-commerce, healthcare, and enterprise software.</p>
+            </div>
 
-      <div class="job">
-        <h3>Software Quality Assurance Engineer</h3>
-        <p><strong>NETSOL Technologies Inc.</strong> | Sep 2017 – Aug 2020</p>
-        <ul>
-          <li>Reduced critical defects by 25% through rigorous functional and non-functional testing.</li>
-          <li>Enhanced user experience by collaborating with developers to resolve bugs and improve functionality.</li>
-        </ul>
-      </div>
-    </section>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <a class="btn" href="mailto:maryamkhalid1717@gmail.com">Hire / Contact</a>
+              <a class="btn secondary" href="#experience">View Experience</a>
+            </div>
+          </div>
 
-    <!-- Education -->
-    <section class="education">
-      <h2>Education</h2>
-      <p><strong>Bachelor of Science in Computer Science</strong> | University of Management and Technology, Lahore, Pakistan</p>
-    </section>
+          <div style="width:160px;text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Profile highlights</div>
+            <div style="margin-top:8px;font-weight:700">Automation • Leadership • Delivery</div>
+          </div>
+        </div>
 
-    <!-- Certifications -->
-    <section class="certifications">
-      <h2>Certifications</h2>
-      <ul>
-        <li>Professional Scrum Master I (PSM1) – Scrum.org</li>
-        <li>Test Automation with Python – LinkedIn Learning</li>
-        <li>Test Automation Foundations – LinkedIn Learning</li>
-        <li>Communicating in the Language of Leadership – LinkedIn Learning</li>
-      </ul>
-    </section>
+        <div class="two-col">
+          <div>
+            <section id="experience">
+              <h2>Professional Experience</h2>
 
-    <!-- Key Achievements -->
-    <section class="achievements">
-      <h2>Key Achievements</h2>
-      <ul>
-        <li>Boosted QA team productivity by 30% through process optimization and leadership initiatives.</li>
-        <li>Implemented an automation testing framework, saving over 100+ hours of manual testing per project.</li>
-        <li>Delivered high-quality products for top-tier clients like Mercedes-Benz and global enterprises.</li>
-      </ul>
-    </section>
+              <div class="timeline">
+                <div class="job">
+                  <h3>Quality Assurance Team Lead</h3>
+                  <p><strong>Axelliant</strong> — Jul 2024 – Present</p>
+                  <ul>
+                    <li>Led QA for web & desktop applications; implemented test strategy that reduced regression cycle time by 40%.</li>
+                    <li>Built and maintained automated regression suites using Selenium (Python) and CI pipelines.</li>
+                    <li>Coached and grew a team of 5 QA engineers; introduced metrics-driven test planning and reporting.</li>
+                  </ul>
+                </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <p>&copy; 2025 Maryam Khalid. Built with ❤️ on GitHub Pages.</p>
-    </footer>
+                <div class="job">
+                  <h3>Project Manager & Scrum Master</h3>
+                  <p><strong>Following — Influencers Platform</strong> — Oct 2023 – Oct 2024</p>
+                  <ul>
+                    <li>Managed delivery of an influencer integration platform; improved sprint predictability and reduced blockers by 15%.</li>
+                    <li>Facilitated Agile ceremonies and aligned cross-functional teams to product goals.</li>
+                  </ul>
+                </div>
+
+                <div class="job">
+                  <h3>Senior SQA Engineer</h3>
+                  <p><strong>10Pearls</strong> — Aug 2021 – Oct 2023</p>
+                  <ul>
+                    <li>Executed test automation across 15+ projects; reduced production defects by 20% through early test adoption.</li>
+                    <li>Delivered cross-platform testing strategies for enterprise communication apps.</li>
+                  </ul>
+                </div>
+
+                <div class="job">
+                  <h3>Senior SQA Engineer</h3>
+                  <p><strong>NETSOL Technologies Inc.</strong> — Sep 2020 – Aug 2021</p>
+                  <ul>
+                    <li>Led sanity, smoke, and regression testing for high-stakes financial projects, including modules for Mercedes-Benz India.</li>
+                    <li>Improved system performance and QA coverage across critical modules.</li>
+                  </ul>
+                </div>
+
+                <div class="job">
+                  <h3>SQA Engineer</h3>
+                  <p><strong>NETSOL Technologies Inc.</strong> — Sep 2017 – Aug 2020</p>
+                  <ul>
+                    <li>Performed functional & non-functional testing and collaborated with engineering teams to reduce defect escape.</li>
+                  </ul>
+                </div>
+
+              </div>
+            </section>
+
+            <section id="education" style="margin-top:10px">
+              <h2>Education</h2>
+              <div class="job">
+                <p style="margin:0"><strong>Bachelor of Science in Computer Science</strong><br>University of Management and Technology, Lahore</p>
+              </div>
+            </section>
+
+            <section id="certifications" style="margin-top:10px">
+              <h2>Certifications</h2>
+              <ul style="margin:0;padding-left:18px">
+                <li>Professional Scrum Master I (PSM I) — Scrum.org</li>
+                <li>Test Automation with Python — LinkedIn Learning</li>
+                <li>Test Automation Foundations — LinkedIn Learning</li>
+                <li>Communicating in the Language of Leadership — LinkedIn Learning</li>
+              </ul>
+            </section>
+
+            <section id="achievements" style="margin-top:10px">
+              <h2>Key Achievements</h2>
+              <ul style="margin:0;padding-left:18px">
+                <li>Increased QA team productivity by 30% through process improvements and automation.</li>
+                <li>Saved 100+ manual testing hours per project via automation frameworks.</li>
+                <li>Delivered quality software for major enterprise clients, including Mercedes-Benz.</li>
+              </ul>
+            </section>
+
+          </div>
+
+          <!-- right column: quick skills & contact -->
+          <aside style="width:320px">
+            <section>
+              <h2>Key Skills</h2>
+              <ul class="skills-list">
+                <li>Selenium (Python)</li>
+                <li>API Testing (Postman)</li>
+                <li>Performance / Load Testing</li>
+                <li>SQL / Database Testing</li>
+                <li>BrowserStack / Cross-browser</li>
+                <li>JIRA / Azure DevOps</li>
+                <li>Agile (Scrum & Kanban)</li>
+                <li>Test Strategy & Planning</li>
+              </ul>
+            </section>
+
+            <section style="margin-top:12px">
+              <h2>Contact</h2>
+              <div class="contact-card">
+                <div class="meta"><strong>Email</strong></div>
+                <div><a href="mailto:maryamkhalid1717@gmail.com">maryamkhalid1717@gmail.com</a></div>
+                <div class="meta" style="margin-top:8px"><strong>Phone</strong></div>
+                <div><a href="tel:+923348032478">+92 334 8032478</a></div>
+                <div style="margin-top:10px"><a href="https://linkedin.com/in/maryam-khalid-sqa" target="_blank" rel="noopener">LinkedIn profile</a></div>
+                <div style="margin-top:12px;font-size:13px;color:var(--muted)">Open to remote roles & contract work</div>
+              </div>
+            </section>
+
+            <section style="margin-top:12px">
+              <h2>Tools & Platforms</h2>
+              <div style="font-size:13px;color:var(--muted)">Selenium • Python • Postman • JMeter • SQL Server • BrowserStack • Git • CI/CD</div>
+            </section>
+
+          </aside>
+        </div>
+
+        <footer style="margin-top:18px">
+          <div>&copy; 2025 Maryam Khalid — Built with care • <a href="https://github.com/" target="_blank" rel="noopener">GitHub Pages</a></div>
+        </footer>
+
+      </main>
+
+    </div>
   </div>
 </body>
 </html>
