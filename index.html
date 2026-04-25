@@ -1,0 +1,294 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --rose:#e8a0b4;--rose-light:#fdf2f6;--rose-deep:#c4607e;
+    --plum:#7c3e8f;--plum-light:#f5eef8;
+    --sand:#f9f5f0;--ink:#1a1025;--muted:#7a6e7e;
+    --border:rgba(200,170,190,0.25);
+  }
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;padding:0}
+  .page{max-width:1000px;margin:0 auto;padding:32px 20px 60px}
+
+  .hero-banner{
+    background:linear-gradient(135deg,#1a1025 0%,#3d1a52 55%,#7c3e8f 100%);
+    border-radius:24px;padding:48px 48px 40px;margin-bottom:32px;
+    position:relative;overflow:hidden;
+  }
+  .hero-banner::before{
+    content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;
+    border-radius:50%;background:rgba(232,160,180,0.12);
+  }
+  .hero-banner::after{
+    content:'';position:absolute;bottom:-80px;right:80px;width:200px;height:200px;
+    border-radius:50%;background:rgba(124,62,143,0.2);
+  }
+  .hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+  .avatar-ring{
+    width:100px;height:100px;border-radius:50%;
+    background:linear-gradient(135deg,#e8a0b4,#c4607e,#7c3e8f);
+    padding:3px;flex-shrink:0;
+  }
+  .avatar-inner{
+    width:100%;height:100%;border-radius:50%;
+    background:#2a1038;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;font-weight:500;color:#e8a0b4;letter-spacing:-1px;
+  }
+  .hero-text{flex:1;min-width:200px}
+  .hero-text h1{font-size:32px;font-weight:500;color:#fff;line-height:1.15;margin-bottom:6px}
+  .hero-text h1 em{font-family:'Playfair Display',serif;font-style:italic;color:#e8a0b4}
+  .hero-text .tagline{font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:16px;font-weight:300;letter-spacing:0.5px}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid rgba(232,160,180,0.3);color:#e8a0b4;background:rgba(232,160,180,0.08)}
+  .hero-stats{display:flex;gap:32px;margin-left:auto;flex-shrink:0;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-size:28px;font-weight:500;color:#e8a0b4;line-height:1}
+  .stat-label{font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px;text-transform:uppercase;letter-spacing:0.8px}
+
+  .grid-2{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+  @media(max-width:720px){.grid-2{grid-template-columns:1fr}}
+
+  .card{background:#fff;border-radius:20px;padding:28px;border:1px solid var(--border);margin-bottom:20px}
+  .card-sm{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--border);margin-bottom:16px}
+
+  .section-eyebrow{font-size:10px;font-weight:500;color:var(--rose-deep);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .section-title{font-size:17px;font-weight:500;color:var(--ink);margin-bottom:20px}
+
+  .job-item{padding:20px;border-radius:14px;background:var(--sand);margin-bottom:12px;border:1px solid rgba(200,170,190,0.15);position:relative;overflow:hidden}
+  .job-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e8a0b4,#7c3e8f)}
+  .job-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:2px}
+  .job-company{font-size:12px;color:var(--rose-deep);font-weight:500;margin-bottom:4px}
+  .job-date{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .job-points{list-style:none;padding:0}
+  .job-points li{font-size:13px;color:var(--muted);padding:3px 0 3px 14px;position:relative;line-height:1.5}
+  .job-points li::before{content:'·';position:absolute;left:0;color:var(--rose);font-size:18px;top:-1px}
+
+  .skill-chip{display:inline-flex;align-items:center;gap:6px;background:var(--rose-light);color:var(--rose-deep);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:500;margin:4px;border:1px solid rgba(196,96,126,0.15)}
+  .skill-chip.plum{background:var(--plum-light);color:var(--plum);border-color:rgba(124,62,143,0.15)}
+  .skill-chip.neutral{background:var(--sand);color:var(--muted);border-color:var(--border)}
+
+  .contact-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .contact-row:last-child{border-bottom:none}
+  .contact-icon{width:30px;height:30px;border-radius:10px;background:var(--rose-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-icon svg{width:14px;height:14px;stroke:var(--rose-deep);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .contact-label{font-size:10px;color:var(--muted);font-weight:400;display:block}
+  .contact-val{color:var(--ink);font-weight:500;font-size:12px}
+
+  .avail-badge{display:inline-flex;align-items:center;gap:6px;background:#f0faf4;color:#1d7a46;border:1px solid #b0e0c2;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:500}
+  .avail-dot{width:7px;height:7px;border-radius:50%;background:#34c76f;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+  .cert-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+  .cert-item:last-child{border-bottom:none}
+  .cert-icon{width:32px;height:32px;border-radius:10px;background:var(--plum-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+  .cert-text{font-size:12px;font-weight:500;color:var(--ink);line-height:1.4}
+  .cert-src{font-size:11px;color:var(--muted)}
+
+  .ach-item{background:var(--rose-light);border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid rgba(196,96,126,0.1)}
+  .ach-num{font-size:22px;font-weight:500;color:var(--rose-deep)}
+  .ach-text{font-size:12px;color:var(--muted);margin-top:2px}
+
+  .btn-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,#c4607e,#7c3e8f);
+    color:#fff;padding:11px 22px;border-radius:12px;
+    font-size:13px;font-weight:500;text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 4px 16px rgba(196,96,126,0.28);
+  }
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:6px;
+    background:transparent;color:var(--rose-deep);
+    padding:10px 18px;border-radius:12px;font-size:13px;font-weight:500;
+    text-decoration:none;border:1px solid rgba(196,96,126,0.3);cursor:pointer;
+  }
+  .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+  .tab-bar{display:flex;gap:4px;margin-bottom:20px;background:#f5f0f3;border-radius:12px;padding:4px}
+  .tab{padding:8px 16px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .2s}
+  .tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+
+  .footer-bar{text-align:center;margin-top:40px;font-size:12px;color:var(--muted)}
+</style>
+
+<div class="page">
+
+  <div class="hero-banner">
+    <div class="hero-inner">
+      <div class="avatar-ring">
+        <div class="avatar-inner">MK</div>
+      </div>
+      <div class="hero-text">
+        <h1>Maryam <em>Khalid</em></h1>
+        <div class="tagline">Senior SQA Engineer &nbsp;·&nbsp; Scrum Master &nbsp;·&nbsp; QA Team Lead</div>
+        <div class="hero-pills">
+          <span class="pill">6+ Years Experience</span>
+          <span class="pill">Automation Expert</span>
+          <span class="pill">PSM I Certified</span>
+          <span class="pill">Lahore, PK</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Years</div></div>
+        <div class="stat"><div class="stat-num">30%</div><div class="stat-label">Productivity ↑</div></div>
+        <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Hours Saved</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="section-eyebrow">About me</div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:16px">Results-driven quality specialist with 6+ years delivering high-quality web, mobile, and desktop applications. I design automation frameworks, lead cross-functional teams, and bring Agile discipline to every product I touch — from automotive finance to AI-driven healthcare.</p>
+        <div class="avail-badge"><span class="avail-dot"></span> Open to remote & hybrid roles</div>
+        <div class="btn-row">
+          <a class="btn-cta" href="https://drive.google.com/file/d/1uxE94GKbqc_wTRf-RksfE-Ht9EtjHT_b/view" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+          <a class="btn-ghost" href="mailto:maryamkhalid1717@gmail.com">Hire me</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">Experience</div>
+        <div class="section-title">Career timeline</div>
+
+        <div class="job-item">
+          <div class="job-title">QA Team Lead</div>
+          <div class="job-company">Axelliant</div>
+          <div class="job-date">Jul 2024 – Present</div>
+          <ul class="job-points">
+            <li>Leading QA for AI-driven healthcare & enterprise desktop platforms</li>
+            <li>Selenium automation integrated into CI/CD pipelines</li>
+            <li>Mentoring junior engineers & establishing QA best practices</li>
+          </ul>
+        </div>
+
+        <div class="job-item">
+          <div class="job-title">Project Manager & Scrum Master</div>
+          <div class="job-company">Following – Influencers Platform (Dubai, UAE)</div>
+          <div class="job-date">Oct 2023 – Oct 2024</div>
+          <ul class="job-points">
+            <li>End-to-end delivery of a social media monetization platform</li>
+            <li>Sprint planning, retrospectives, stakeholder communication</li>
+          </ul>
+        </div>
+
+        <div class="job-item">
+          <div class="job-title">Senior SQA Engineer</div>
+          <div class="job-company">10Pearls</div>
+          <div class="job-date">Nov 2022 – Oct 2023</div>
+          <ul class="job-points">
+            <li>QA across e-commerce, leasing, healthcare & mobile apps</li>
+            <li>Functional, regression, cross-browser & mobile test suites</li>
+          </ul>
+        </div>
+
+        <div class="job-item">
+          <div class="job-title">Senior SQA Engineer</div>
+          <div class="job-company">NETSOL Technologies — Mercedes-Benz India</div>
+          <div class="job-date">Aug 2019 – Nov 2022</div>
+          <ul class="job-points">
+            <li>Enterprise finance & leasing software for Mercedes-Benz India</li>
+            <li>Smoke, sanity & regression cycles; JIRA & SVN defect tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">Key achievements</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="ach-item"><div class="ach-num">30%</div><div class="ach-text">QA productivity increase through process automation</div></div>
+          <div class="ach-item"><div class="ach-num">100h+</div><div class="ach-text">Manual testing hours saved per project</div></div>
+          <div class="ach-item"><div class="ach-num">5+</div><div class="ach-text">Industries served including automotive & healthcare</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card-sm">
+        <div class="section-eyebrow" style="margin-bottom:14px">Contact</div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><span class="contact-label">Email</span><span class="contact-val">maryamkhalid1717@gmail.com</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><span class="contact-label">Phone</span><span class="contact-val">+92 334 8032478</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div><span class="contact-label">LinkedIn</span><span class="contact-val">maryam-khalid-sqa</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><span class="contact-label">Location</span><span class="contact-val">Lahore, Punjab, Pakistan</span></div>
+        </div>
+      </div>
+
+      <div class="card-sm">
+        <div class="section-eyebrow" style="margin-bottom:14px">Skills</div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500">Automation & Testing</div>
+          <span class="skill-chip">Selenium (Python)</span>
+          <span class="skill-chip">API Testing</span>
+          <span class="skill-chip">Postman</span>
+          <span class="skill-chip">JMeter</span>
+          <span class="skill-chip">BrowserStack</span>
+        </div>
+        <div style="margin-top:12px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500">Methodology & Tools</div>
+          <span class="skill-chip plum">Agile / Scrum</span>
+          <span class="skill-chip plum">JIRA</span>
+          <span class="skill-chip plum">Azure DevOps</span>
+          <span class="skill-chip plum">CI/CD</span>
+          <span class="skill-chip plum">Git</span>
+        </div>
+        <div style="margin-top:12px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500">Data & Platforms</div>
+          <span class="skill-chip neutral">SQL Server</span>
+          <span class="skill-chip neutral">DB Testing</span>
+          <span class="skill-chip neutral">Performance Testing</span>
+        </div>
+      </div>
+
+      <div class="card-sm">
+        <div class="section-eyebrow" style="margin-bottom:14px">Certifications</div>
+        <div class="cert-item">
+          <div class="cert-icon">🏅</div>
+          <div><div class="cert-text">Professional Scrum Master I (PSM I)</div><div class="cert-src">Scrum.org</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">🐍</div>
+          <div><div class="cert-text">Test Automation with Python</div><div class="cert-src">LinkedIn Learning</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">⚙️</div>
+          <div><div class="cert-text">Test Automation Foundations</div><div class="cert-src">LinkedIn Learning</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">💬</div>
+          <div><div class="cert-text">Communicating in the Language of Leadership</div><div class="cert-src">LinkedIn Learning</div></div>
+        </div>
+      </div>
+
+      <div class="card-sm">
+        <div class="section-eyebrow" style="margin-bottom:10px">Education</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:38px;height:38px;border-radius:12px;background:var(--plum-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🎓</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--ink)">BS Computer Science</div>
+            <div style="font-size:11px;color:var(--muted)">University of Management & Technology, Lahore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">crafted with care &nbsp;·&nbsp; maryam khalid &nbsp;·&nbsp; 2025</div>
+</div>
